@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KIBE | Link & Vault</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <!-- Header Profil -->
+    <header class="profile">
+      <div class="avatar-ring">
+        <!-- Ganti src dengan foto profilmu nanti di folder assets/ -->
+        <div class="avatar-placeholder">KB</div>
+      </div>
+      <span class="status-badge">● Open for Collab</span>
+      <h1 class="brand-name">KIBE</h1>
+      <p class="bio">
+        JL. Nin Aja Dulu<br />
+        Sistem Informasi • Graffiti • Gaming • Self-Improvement
+      </p>
+    </header>
+
+    <!-- Link Hub (Tombol Tautan Utama) -->
+    <section class="links">
+      <!-- Ganti tanda # dengan URL asli masing-masing akunmu -->
+      <a href="#" target="_blank" class="link-card">
+        <span class="link-title">YouTube — Kibe geming</span>
+        <span class="link-arrow">↗</span>
+      </a>
+      <a href="#" target="_blank" class="link-card">
+        <span class="link-title">TikTok — Kibe geming</span>
+        <span class="link-arrow">↗</span>
+      </a>
+      <a href="https://www.threads.com/@rizkybachtiar02" target="_blank" class="link-card">
+        <span class="link-title">Threads — @rizkybachtiar02</span>
+        <span class="link-arrow">↗</span>
+      </a>
+      <a href="#" target="_blank" class="link-card">
+        <span class="link-title">Instagram — Coding, Graffiti & Sport</span>
+        <span class="link-arrow">↗</span>
+      </a>
+    </section>
+
+    <!-- Vault (Galeri Mini dengan Filter) -->
+    <section class="vault">
+      <div class="vault-header">
+        <h2>THE VAULT</h2>
+        <div class="filter-tabs">
+          <button class="tab-btn active" data-filter="all">Semua</button>
+          <button class="tab-btn" data-filter="graffiti">Graffiti</button>
+          <button class="tab-btn" data-filter="gaming">Gaming</button>
+        </div>
+      </div>
+
+      <div class="vault-grid">
+        <article class="vault-item" data-category="graffiti">
+          <div class="thumb thumb-graffiti">SKETCH 01</div>
+          <p class="item-title">Kibe Throw-Up</p>
+        </article>
+        <article class="vault-item" data-category="gaming">
+          <div class="thumb thumb-gaming">CLIP 01</div>
+          <p class="item-title">eFootball Blitz Curler</p>
+        </article>
+        <article class="vault-item" data-category="graffiti">
+          <div class="thumb thumb-graffiti">SKETCH 02</div>
+          <p class="item-title">Lonewolf Wildstyle</p>
+        </article>
+        <article class="vault-item" data-category="gaming">
+          <div class="thumb thumb-gaming">CLIP 02</div>
+          <p class="item-title">Quick Counter Highlight</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 Kibe • Built with HTML, CSS &amp; JS</p>
+    </footer>
+  </main>
+
+  <script>
+    // Filter Galeri Vault
+    const buttons = document.querySelectorAll('.tab-btn');
+    const items = document.querySelectorAll('.vault-item');
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.getAttribute('data-filter');
+        items.forEach((item) => {
+          const category = item.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
